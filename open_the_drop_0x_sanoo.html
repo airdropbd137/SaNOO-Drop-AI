@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open the drop. — @0x_sanoo</title>
+  <!-- Tailwind CSS for responsive modern styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(168, 85, 247, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.10), transparent 45%),
+        #070b14;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.78) 0%, rgba(9, 13, 24, 0.88) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .btn-gradient {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%);
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.35);
+    }
+    .btn-gradient:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-gradient:active:not(:disabled) {
+      transform: translateY(0px);
+    }
+  </style>
+</head>
+<body class="text-slate-100 antialiased flex justify-center px-4 py-5 pb-12">
+  <main class="w-full max-w-[440px]">
+    <!-- Top Language Selector -->
+    <div class="flex justify-end mb-4">
+      <select id="lang" aria-label="Language"
+        class="bg-white/10 border border-white/15 backdrop-blur-md rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-100 shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-400/60 cursor-pointer">
+        <option value="en" selected class="bg-slate-900 text-white">English</option>
+        <option value="bn" class="bg-slate-900 text-white">বাংলা</option>
+      </select>
+    </div>
+
+    <!-- Social Pill Links -->
+    <div class="flex justify-center flex-wrap gap-2.5 mb-5">
+      <a href="https://x.com/0x_sanoo" target="_blank" rel="noopener"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-md shadow-lg text-sm font-bold text-white hover:bg-white/15 transition">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@0x_sanoo</span>
+      </a>
+      <a href="https://t.me/airdropsfinderbd" target="_blank" rel="noopener"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-md shadow-lg text-sm font-bold text-white hover:bg-white/15 transition">
+        <svg class="w-4 h-4 text-sky-400 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>Airdrops Finder BD</span>
+      </a>
+    </div>
+
+    <!-- Hero Headline -->
+    <h1 id="headline" class="text-center font-black tracking-tight text-white mb-6 text-4xl sm:text-[42px] leading-tight drop-shadow-sm">
+      Open the <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">drop.</span>
+    </h1>
+
+    <!-- Main Step Card -->
+    <section class="glass-card rounded-[28px] p-5 sm:p-6">
+      <!-- Card Header -->
+      <div class="flex justify-between items-center text-xs font-bold text-slate-400 mb-2.5">
+        <span id="howItWorks">How it works</span>
+        <span id="pageCounter">1 / 5</span>
+      </div>
+
+      <!-- Segmented Progress Bar (matches video) -->
+      <div id="topProgress" class="grid grid-cols-5 gap-1.5 mb-5"></div>
+
+      <!-- Icon & Giant Step Number -->
+      <div class="flex justify-between items-start gap-3 mb-4">
+        <div id="stepIcon" class="w-16 h-16 rounded-2xl bg-white/10 border border-white/10 shadow-inner flex items-center justify-center text-3xl shrink-0">
+          🔗
+        </div>
+        <div id="bigNum" class="text-6xl font-black leading-none tracking-tighter text-white/10 select-none">
+          01
+        </div>
+      </div>
+
+      <!-- Badge, Title, Description -->
+      <div id="stepBadge" class="inline-block bg-sky-500/15 border border-sky-400/25 text-sky-300 px-3 py-1 rounded-full text-xs font-bold mb-2.5">
+        Step 1 of 4
+      </div>
+      <h2 id="stepTitle" class="text-2xl font-extrabold tracking-tight text-white mb-1.5">
+        Paste a post link
+      </h2>
+      <p id="stepDesc" class="text-sm text-slate-400 font-medium mb-5 leading-relaxed">
+        Copy the link of any post on X.
+      </p>
+
+      <!-- Dynamic Step Action Area -->
+      <div id="stepBody"></div>
+      <div id="statusText" class="min-h-[20px] mt-2.5 text-xs font-bold"></div>
+
+      <!-- Card Footer Navigation -->
+      <div class="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-white/10">
+        <button id="backBtn" type="button"
+          class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 disabled:opacity-35 disabled:cursor-not-allowed text-slate-100 text-sm font-bold transition">
+          ← Back
+        </button>
+
+        <div id="dots" class="flex items-center gap-1.5"></div>
+
+        <button id="nextBtn" type="button"
+          class="px-4 py-2.5 rounded-xl btn-gradient disabled:opacity-35 disabled:cursor-not-allowed text-white text-sm font-bold transition">
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Completion Counter -->
+    <div id="doneCount" class="text-center mt-4 text-xs font-bold text-slate-400">
+      0 of 4 steps done
+    </div>
+  </main>
+
+  <script>
+    // Your personal links configuration
+    const CONFIG = {
+      // Opens X directly with the automatic "Follow @0x_sanoo" popup
+      xProfile: "https://x.com/intent/follow?screen_name=0x_sanoo",
+      // Opens X directly with the automatic "Repost" popup for your post
+      xPost: "https://x.com/intent/retweet?tweet_id=2136859275779846390",
+      telegram: "https://t.me/airdropsfinderbd",
+      // Final unlocked destination website (same as in the video)
+      unlockedUrl: "https://jtgflix.xyz"
+    };
+
+    // Bilingual text dictionary
+    const COPY = {
+      en: {
+        headlineHtml: 'Open the <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">drop.</span>',
+        how: "How it works",
+        back: "← Back",
+        next: "Next →",
+        paste: "Paste",
+        pastePh: "https://x.com/0x_sanoo/status/...",
+        invalidUrl: "Please paste a valid X / Twitter link.",
+        follow: "Follow @0x_sanoo",
+        join: "Join Telegram",
+        like: "Like & Repost",
+        open: "Open",
+        lockedHint: "Please complete steps 1–4 first to unlock.",
+        done: (n) => `${n} of 4 steps done`,
+        steps: [
+          { num: "01", icon: "🔗", badge: "Step 1 of 4", title: "Paste a post link", desc: "Copy the link of any post on X.", ok: "✓ Post link accepted" },
+          { num: "02", icon: "👤", badge: "Step 2 of 4", title: "Follow @0x_sanoo", desc: "Tap the button, follow on X, then come back.", ok: "✓ Profile opened" },
+          { num: "03", icon: "✈️", badge: "Step 3 of 4", title: "Join Telegram", desc: "Tap the button, join Airdrops Finder BD, then come back.", ok: "✓ Telegram opened" },
+          { num: "04", icon: "🔁", badge: "Step 4 of 4", title: "Like & Repost", desc: "Tap the button, like and repost the post, then come back.", ok: "✓ Post opened" },
+          { num: "05", icon: "🔓", badge: "Unlock", title: "Your Link", desc: "Tap the button below to open your link.", ok: "✓ Unlocked! Tap the button below." }
+        ]
+      },
+      bn: {
+        headlineHtml: 'ড্রপ <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">ওপেন করুন।</span>',
+        how: "কিভাবে কাজ করে",
+        back: "← পেছনে",
+        next: "পরবর্তী →",
+        paste: "পেস্ট",
+        pastePh: "https://x.com/0x_sanoo/status/...",
+        invalidUrl: "দয়া করে একটি সঠিক X / Twitter লিংক দিন।",
+        follow: "Follow @0x_sanoo",
+        join: "Telegram জয়েন",
+        like: "Like & Repost",
+        open: "ওপেন",
+        lockedHint: "আনলক করতে আগে ১ থেকে ৪ নম্বর ধাপ সম্পন্ন করুন।",
+        done: (n) => `৪টির মধ্যে ${n}টি ধাপ সম্পন্ন`,
+        steps: [
+          { num: "01", icon: "🔗", badge: "ধাপ ১ / ৪", title: "পোস্ট লিংক পেস্ট করুন", desc: "X-এর যেকোনো পোস্টের লিংক কপি করে এখানে দিন।", ok: "✓ পোস্ট লিংক গৃহীত হয়েছে" },
+          { num: "02", icon: "👤", badge: "ধাপ ২ / ৪", title: "Follow @0x_sanoo", desc: "বাটনে ট্যাপ করুন, X-এ ফলো করুন, তারপর ফিরে আসুন।", ok: "✓ প্রোফাইল ওপেন হয়েছে" },
+          { num: "03", icon: "✈️", badge: "ধাপ ৩ / ৪", title: "Telegram জয়েন করুন", desc: "বাটনে ট্যাপ করুন, Airdrops Finder BD চ্যানেলে জয়েন করুন।", ok: "✓ Telegram ওপেন হয়েছে" },
+          { num: "04", icon: "🔁", badge: "ধাপ ৪ / ৪", title: "Like & Repost", desc: "বাটনে ট্যাপ করুন, লাইক ও রিপোস্ট করুন, তারপর ফিরে আসুন।", ok: "✓ পোস্ট ওপেন হয়েছে" },
+          { num: "05", icon: "🔓", badge: "আনলক", title: "আপনার লিংক", desc: "লিংক ওপেন করতে নিচের বাটনে ট্যাপ করুন।", ok: "✓ আনলক হয়েছে! নিচের বাটনে ট্যাপ করুন।" }
+        ]
+      }
+    };
+
+    const state = {
+      lang: "en",
+      step: 0,
+      completed: [false, false, false, false],
+      postUrl: ""
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Validates whether a string is a valid X / Twitter URL
+    function isValidXUrl(url) {
+      return /^https?:\/\/(www\.)?(x\.com|twitter\.com)\/.+/i.test(url.trim());
+    }
+
+    // Instantly marks a step complete and enables Next
+    function completeStep(stepIndex, okMessage) {
+      state.completed[stepIndex] = true;
+      updateCounter();
+      updateNextButton();
+      if (state.step === stepIndex) {
+        setStatus(okMessage, false);
+      }
+    }
+
+    function updateNextButton() {
+      if (state.step === 4) {
+        $("nextBtn").disabled = true;
+      } else {
+        $("nextBtn").disabled = !state.completed[state.step];
+      }
+    }
+
+    function setStatus(message, isError = false) {
+      const el = $("statusText");
+      el.textContent = message;
+      el.className = `min-h-[20px] mt-2.5 text-xs font-bold ${isError ? "text-rose-400" : "text-emerald-400"}`;
+    }
+
+    function updateCounter() {
+      const t = COPY[state.lang];
+      const count = state.completed.filter(Boolean).length;
+      $("doneCount").textContent = t.done(count);
+    }
+
+    function render() {
+      const t = COPY[state.lang];
+      const s = t.steps[state.step];
+
+      $("headline").innerHTML = t.headlineHtml;
+      $("howItWorks").textContent = t.how;
+      $("pageCounter").textContent = `${state.step + 1} / 5`;
+      $("stepIcon").textContent = s.icon;
+      $("bigNum").textContent = s.num;
+      $("stepBadge").textContent = s.badge;
+      $("stepTitle").textContent = s.title;
+      $("stepDesc").textContent = s.desc;
+      $("backBtn").textContent = t.back;
+      $("nextBtn").textContent = t.next;
+      $("backBtn").disabled = state.step === 0;
+      updateNextButton();
+
+      // Top segmented progress bars
+      const topProgress = $("topProgress");
+      topProgress.innerHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const bar = document.createElement("div");
+        const active = i <= state.step;
+        bar.className = `h-1.5 rounded-full transition-all duration-300 ${active ? "bg-gradient-to-r from-sky-400 to-purple-500 shadow-[0_0_10px_rgba(56,189,248,0.6)]" : "bg-white/10"}`;
+        topProgress.appendChild(bar);
+      }
+
+      const body = $("stepBody");
+      body.innerHTML = "";
+      setStatus("");
+
+      if (state.step === 0) {
+        const row = document.createElement("div");
+        row.className = "flex gap-2";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = t.pastePh;
+        input.value = state.postUrl;
+        input.className = "flex-1 min-w-0 px-3.5 py-3 rounded-xl border border-white/15 bg-black/30 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400/60";
+
+        input.addEventListener("input", (e) => {
+          state.postUrl = e.target.value.trim();
+          const valid = isValidXUrl(state.postUrl);
+          state.completed[0] = valid;
+          updateCounter();
+          updateNextButton();
+          if (!state.postUrl) {
+            setStatus("");
+          } else if (valid) {
+            setStatus(s.ok, false);
+          } else {
+            setStatus(t.invalidUrl, true);
+          }
+        });
+
+        const pasteBtn = document.createElement("button");
+        pasteBtn.type = "button";
+        pasteBtn.textContent = t.paste;
+        pasteBtn.className = "px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-bold shrink-0 transition";
+        pasteBtn.onclick = async () => {
+          try {
+            const clip = await navigator.clipboard.readText();
+            state.postUrl = clip && isValidXUrl(clip) ? clip.trim() : CONFIG.xPost;
+          } catch (_) {
+            state.postUrl = CONFIG.xPost;
+          }
+          input.value = state.postUrl;
+          state.completed[0] = true;
+          updateCounter();
+          updateNextButton();
+          setStatus(s.ok, false);
+        };
+
+        row.append(input, pasteBtn);
+        body.appendChild(row);
+        if (state.completed[0]) setStatus(s.ok, false);
+      } else if (state.step === 1) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full py-3.5 rounded-2xl btn-gradient text-white text-base font-bold transition";
+        btn.textContent = t.follow;
+        btn.onclick = () => {
+          window.open(CONFIG.xProfile, "_blank", "noopener");
+          completeStep(1, s.ok);
+        };
+        body.appendChild(btn);
+        if (state.completed[1]) setStatus(s.ok, false);
+      } else if (state.step === 2) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full py-3.5 rounded-2xl btn-gradient text-white text-base font-bold transition";
+        btn.textContent = t.join;
+        btn.onclick = () => {
+          window.open(CONFIG.telegram, "_blank", "noopener");
+          completeStep(2, s.ok);
+        };
+        body.appendChild(btn);
+        if (state.completed[2]) setStatus(s.ok, false);
+      } else if (state.step === 3) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full py-3.5 rounded-2xl btn-gradient text-white text-base font-bold transition";
+        btn.textContent = t.like;
+        btn.onclick = () => {
+          window.open(CONFIG.xPost, "_blank", "noopener");
+          completeStep(3, s.ok);
+        };
+        body.appendChild(btn);
+        if (state.completed[3]) setStatus(s.ok, false);
+      } else {
+        const allDone = state.completed.every(Boolean);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full py-3.5 rounded-2xl btn-gradient text-white text-base font-bold transition ${allDone ? "" : "opacity-50 cursor-not-allowed"}`;
+        btn.textContent = t.open;
+        btn.disabled = !allDone;
+        btn.onclick = () => window.open(CONFIG.unlockedUrl, "_blank", "noopener");
+        body.appendChild(btn);
+        setStatus(allDone ? s.ok : t.lockedHint, !allDone);
+      }
+
+      // Navigation dots
+      const dots = $("dots");
+      dots.innerHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const d = document.createElement("span");
+        d.className = `h-2 rounded-full transition-all duration-200 ${i === state.step ? "w-5 bg-gradient-to-r from-sky-400 to-indigo-400 shadow-[0_0_8px_rgba(56,189,248,0.7)]" : "w-2 bg-white/20"}`;
+        dots.appendChild(d);
+      }
+
+      updateCounter();
+    }
+
+    $("lang").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      render();
+    });
+    $("backBtn").addEventListener("click", () => {
+      if (state.step > 0) { state.step--; render(); }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.step < 4) { state.step++; render(); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
